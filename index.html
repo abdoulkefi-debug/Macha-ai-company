@@ -1,101 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MACHA AI COMPANY</title>
+<title>Macha Company AI</title>
 <style>
-body{margin:0;background:#101827;color:white;font-family:Arial;padding:15px}
-h1{text-align:center;color:#34d399}
-.card{background:#1e293b;padding:18px;border-radius:15px;margin:14px 0}
-button{width:100%;padding:14px;background:#10b981;color:white;border:0;border-radius:10px;margin-top:10px;font-size:16px}
-input,textarea{width:100%;padding:13px;border:0;border-radius:8px;margin-top:10px;box-sizing:border-box;font-size:16px}
-.page{display:none}.active{display:block}
-.worker{padding:12px;background:#334155;margin:8px 0;border-radius:8px}
-.small{color:#a7f3d0}
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{background:#17263c;padding:22px;text-align:center}
+h1{color:#43e6b0;margin:5px}
+main{padding:16px;max-width:850px;margin:auto}
+.card{background:#1c2c43;padding:18px;margin:12px 0;border-radius:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#263c57;padding:16px;border-radius:12px;text-align:center}
+button{background:#18b98b;color:#071b17;border:0;padding:12px;border-radius:9px;font-weight:bold;cursor:pointer;margin:4px}
+input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:0}
+small{color:#b9c8da}
 </style>
 </head>
 <body>
+<header>
+<h1>MACHA COMPANY AI</h1>
+<p>شركة أسامة الكافي الذكية</p>
+<small>نظام إدارة الشركة والموظفين</small>
+</header>
+<main>
+<div class="stats">
+<div class="stat">المدير العام<br><h3>أسامة الكافي</h3></div>
+<div class="stat">الموظفون<br><h3>15</h3></div>
+<div class="stat">المهام<br><h3 id="count">0</h3></div>
+<div class="stat">المهام المكتملة<br><h3 id="done">0</h3></div>
+</div>
 
-<div id="home" class="page active">
-<h1>MACHA AI</h1>
 <div class="card">
-<h2>مرحبا بك أسامة الكافي</h2>
-<p>المدير العام للشركة</p>
-<p class="small">15 عامل تحت إشرافك</p>
-<button onclick="go('manager')">الدخول للمدير العام</button>
+<h2>المدير العام AI</h2>
+<p>إدارة الشركة وتوزيع المهام</p>
+<textarea id="command" placeholder="اكتب المهمة هنا..."></textarea>
+<button onclick="addTask()">تسجيل المهمة</button>
 </div>
+
 <div class="card">
-<h2>فريق العمل</h2>
-<button onclick="go('workers')">مشاهدة 15 عامل</button>
+<h2>فريق العمل – 15 موظف</h2>
+<div id="workers"></div>
 </div>
+
 <div class="card">
 <h2>سجل المهام</h2>
-<button onclick="go('history')">فتح سجل المهام</button>
-</div>
+<div id="tasks"></div>
 </div>
 
-<div id="manager" class="page">
-<h1>المدير العام AI</h1>
 <div class="card">
-<h2>أسامة الكافي</h2>
-<p>أعطني أمرك وسأقسمه إلى مهام للموظفين.</p>
-<textarea id="task" rows="4" placeholder="اكتب الأمر هنا..."></textarea>
-<button onclick="send()">إرسال الأمر</button>
-<div id="result"></div>
+<h2>المالية</h2>
+<p>رأس المال: <span id="capital">0</span> د.ت</p>
+<input id="money" type="number" placeholder="أدخل رأس المال بالدينار">
+<button onclick="saveMoney()">حفظ رأس المال</button>
 </div>
-<button onclick="go('home')">الرئيسية</button>
-</div>
-
-<div id="workers" class="page">
-<h1>15 عامل AI</h1>
-<div id="team"></div>
-<button onclick="go('home')">الرئيسية</button>
-</div>
-
-<div id="history" class="page">
-<h1>سجل المهام</h1>
-<div class="card" id="records"></div>
-<button onclick="go('home')">الرئيسية</button>
-</div>
+</main>
 
 <script>
-const names=[
-"التخطيط","التسويق","المبيعات","المالية","الإنتاج",
-"الجودة","البحث","التطوير","خدمة العملاء","الموارد البشرية",
-"المخزون","التوزيع","المشاريع","التحليل","مساعد المدير"
-];
-
-function go(id){
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+let names=["مدير العمليات","مدير التسويق","مدير المبيعات","مدير المالية","مدير الإنتاج","مدير الموارد البشرية","مسؤول العملاء","مسؤول التخطيط","مسؤول الجودة","مسؤول البحث","مسؤول المشاريع","مسؤول التقنية","مسؤول المخزون","مسؤول التقارير","مساعد المدير"];
+let tasks=JSON.parse(localStorage.getItem("macha_tasks")||"[]");
+let capital=Number(localStorage.getItem("macha_capital")||0);
+function save(){localStorage.setItem("macha_tasks",JSON.stringify(tasks))}
+function render(){
+document.getElementById("workers").innerHTML=names.map((n,i)=>`<div class="card"><b>${i+1}. ${n}</b><br><small>الحالة: جاهز لاستقبال المهام</small></div>`).join("");
+document.getElementById("tasks").innerHTML=tasks.map((t,i)=>`<div class="card">${t.name}<br><small>${t.date}</small><br><b>${t.done?"مكتملة":"قيد الانتظار"}</b><br><button onclick="finish(${i})">إنهاء المهمة</button></div>`).join("")||"لا توجد مهام";
+document.getElementById("count").textContent=tasks.length;
+document.getElementById("done").textContent=tasks.filter(t=>t.done).length;
+document.getElementById("capital").textContent=capital;
 }
-
-document.getElementById('team').innerHTML=names.map((n,i)=>
-'<div class="worker">العامل '+(i+1)+' — '+n+'<br><small>تحت إشراف المدير العام</small></div>'
-).join('');
-
-function send(){
-let task=document.getElementById('task').value.trim();
-if(!task){alert('اكتب الأمر أولا');return}
-let list=JSON.parse(localStorage.getItem('macha')||'[]');
-list.unshift({task,date:new Date().toLocaleString('ar-TN')});
-localStorage.setItem('macha',JSON.stringify(list));
-document.getElementById('result').innerHTML=
-'<p class="small">تم تسجيل الأمر بنجاح.</p>'+
-'<p>المهمة محفوظة في سجل الشركة. يلزم ربط خدمة AI لتنفيذها فعلياً.</p>';
-document.getElementById('task').value='';
-showRecords();
+function addTask(){
+let v=document.getElementById("command").value.trim();
+if(!v)return alert("اكتب المهمة أولا");
+tasks.unshift({name:v,date:new Date().toLocaleString("ar-TN"),done:false});
+save();document.getElementById("command").value="";render();
 }
-
-function showRecords(){
-let list=JSON.parse(localStorage.getItem('macha')||'[]');
-document.getElementById('records').innerHTML=list.length?
-list.map((x,i)=>'<p>'+(i+1)+'. '+x.task+'<br><small>'+x.date+'</small></p><hr>').join(''):
-'لا توجد مهام.';
+function finish(i){tasks[i].done=true;save();render()}
+function saveMoney(){
+capital=Number(document.getElementById("money").value)||0;
+localStorage.setItem("macha_capital",capital);render();
 }
-showRecords();
+render();
 </script>
 </body>
 </html>
