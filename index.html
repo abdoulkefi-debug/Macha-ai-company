@@ -3,138 +3,100 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MACHA AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macha Company AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1424;color:white;font-family:Arial;padding:18px}
-header,.panel{background:#172840;padding:20px;border-radius:16px;margin-bottom:18px}
-h1{color:#43e6b5;text-align:center}
-h2{font-size:20px}
-p{color:#b9c9dc}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.card{background:#1b304b;padding:15px;border-radius:13px;border:1px solid #304b67}
-button{background:#20c997;border:0;padding:12px;border-radius:9px;font-weight:bold;cursor:pointer}
-.card button{width:100%}
-input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:9px;background:#0b1424;color:white;border:1px solid #40546c}
-#workspace{display:none}
-.small{font-size:12px}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:18px}
+h1,h2{text-align:center}
+h1{color:#35d399}
+.card{background:#1d2b40;border:1px solid #34445c;border-radius:15px;padding:18px;margin:15px 0}
+button{background:#10b981;color:white;border:0;padding:14px;border-radius:10px;font-size:16px;width:100%;margin-top:10px}
+input,textarea{width:100%;padding:14px;border-radius:9px;border:0;margin-top:10px;font-size:16px}
+.worker{background:#293c54;padding:12px;margin:8px 0;border-radius:9px}
+.page{display:none}
+.page.active{display:block}
+.back{background:#475569}
+#log{white-space:pre-wrap;line-height:1.8}
 </style>
 </head>
 <body>
 
-<header>
-<h1>MACHA AI</h1>
-<h2 style="text-align:center">الشركة الذكية المستقلة</h2>
-<p style="text-align:center">لوحة التحكم الرئيسية | 15 موظف AI</p>
-</header>
-
-<div class="panel">
-<h2>المدير العام AI</h2>
-<p>إدارة العمال ومتابعة المهام والتقارير.</p>
-<button onclick="openWorker(0)">دخول المدير العام</button>
+<div id="home" class="page active">
+<h1>MACHA COMPANY AI</h1>
+<div class="card">
+<h2>المدير العام</h2>
+<p>المدير العام الذكي للشركة</p>
+<button onclick="showPage('manager')">الدخول للمدير العام</button>
 </div>
-
-<h2>فريق العمل</h2>
-<div class="grid" id="team"></div>
-
-<div class="panel" id="workspace">
-<h2 id="workerTitle"></h2>
-<p id="workerDescription"></p>
-<textarea id="command" rows="4" placeholder="اكتب المهمة المطلوبة..."></textarea>
-<button onclick="saveTask()">تسجيل المهمة</button>
-<p id="status"></p>
+<div class="card">
+<h2>15 عامل AI</h2>
+<p>فريق العمل التابع للمدير العام</p>
+<button onclick="showPage('workers')">الدخول للعمال</button>
 </div>
-
-<div class="panel">
+<div class="card">
 <h2>سجل المهام</h2>
-<div id="history">لا توجد مهام بعد.</div>
+<button onclick="showPage('history')">عرض سجل المهام</button>
+</div>
+</div>
+
+<div id="manager" class="page">
+<h1>المدير العام AI</h1>
+<div class="card">
+<h2>مرحبا بك يا مدير الشركة</h2>
+<p>اكتب الأمر الذي تريد من المدير العام تنظيمه.</p>
+<textarea id="command" rows="4" placeholder="اكتب مهمتك هنا..."></textarea>
+<button onclick="sendTask()">إرسال الأمر للمدير العام</button>
+<p id="answer"></p>
+</div>
+<button class="back" onclick="showPage('home')">العودة للرئيسية</button>
+</div>
+
+<div id="workers" class="page">
+<h1>فريق 15 عامل AI</h1>
+<div id="workerList"></div>
+<button class="back" onclick="showPage('home')">العودة للرئيسية</button>
+</div>
+
+<div id="history" class="page">
+<h1>سجل المهام</h1>
+<div class="card" id="log">لا توجد مهام مسجلة.</div>
+<button class="back" onclick="showPage('home')">العودة للرئيسية</button>
 </div>
 
 <script>
-const employees=[
-["المدير العام","إدارة الشركة وتوزيع المهام"],
-["البيع والشراء","البحث عن المنتجات والأسعار"],
-["التجارة","إدارة المبيعات والطلبات"],
-["المحاسبة","حساب الأرباح والمصاريف"],
-["دراسة السوق","تحليل السوق والمنافسة"],
-["التسويق","إعداد الحملات التسويقية"],
-["صناعة الفيديو","إعداد محتوى الفيديو"],
-["المونتاج","تحرير الفيديوهات"],
-["التصميم","إنشاء الصور والإعلانات"],
-["كتابة المحتوى","كتابة النصوص والسيناريوهات"],
-["التواصل","إعداد ردود العملاء"],
-["النشر","تنظيم المنشورات"],
-["البحث والتطوير","ابتكار أفكار جديدة"],
-["مراقبة الجودة","مراجعة الأعمال"],
-["المساعد التنفيذي","متابعة المهام والتقارير"]
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+const workers=[
+"مسؤول التخطيط","مسؤول التسويق","مسؤول المبيعات",
+"مسؤول المالية","مسؤول الإنتاج","مسؤول الجودة",
+"مسؤول البحث","مسؤول التطوير","مسؤول العملاء",
+"مسؤول الموارد البشرية","مسؤول المخزون","مسؤول التوزيع",
+"مسؤول المشاريع","مسؤول التحليل","مساعد المدير العام"
 ];
+document.getElementById('workerList').innerHTML=
+workers.map((w,i)=>'<div class="worker">العامل '+(i+1)+' : '+w+'</div>').join('');
 
-let currentWorker=0;
-let tasks=JSON.parse(localStorage.getItem("macha_tasks")||"[]");
-
-const team=document.getElementById("team");
-
-employees.forEach((employee,index)=>{
-const card=document.createElement("div");
-card.className="card";
-card.innerHTML=
-"<h3>🤖 "+employee[0]+"</h3>"+
-"<p class='small'>"+employee[1]+"</p>";
-const button=document.createElement("button");
-button.textContent="فتح الموظف";
-button.onclick=()=>openWorker(index);
-card.appendChild(button);
-team.appendChild(card);
-});
-
-function openWorker(index){
-currentWorker=index;
-document.getElementById("workspace").style.display="block";
-document.getElementById("workerTitle").textContent=employees[index][0];
-document.getElementById("workerDescription").textContent=employees[index][1];
-document.getElementById("status").textContent="";
-document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
+function sendTask(){
+let task=document.getElementById('command').value.trim();
+if(!task){alert('اكتب الأمر أولا');return;}
+let tasks=JSON.parse(localStorage.getItem('machaTasks')||'[]');
+tasks.unshift({task:task,date:new Date().toLocaleString('ar-TN')});
+localStorage.setItem('machaTasks',JSON.stringify(tasks));
+document.getElementById('answer').innerText=
+'تم تسجيل الأمر بنجاح وإضافته إلى سجل المهام. يلزم ربط الذكاء الاصطناعي لتنفيذ الأمر فعليا.';
+document.getElementById('command').value='';
+renderLog();
 }
-
-function saveTask(){
-const command=document.getElementById("command").value.trim();
-if(!command)return alert("اكتب المهمة أولا");
-
-tasks.unshift({
-worker:employees[currentWorker][0],
-command:command,
-date:new Date().toLocaleString("ar-TN")
-});
-
-localStorage.setItem("macha_tasks",JSON.stringify(tasks));
-document.getElementById("command").value="";
-document.getElementById("status").textContent="تم تسجيل المهمة بنجاح.";
-renderHistory();
+function renderLog(){
+let tasks=JSON.parse(localStorage.getItem('machaTasks')||'[]');
+document.getElementById('log').innerHTML=tasks.length?
+tasks.map((t,i)=>(i+1)+'. '+t.task+'<br><small>'+t.date+'</small>').join('<hr>'):
+'لا توجد مهام مسجلة.';
 }
-
-function renderHistory(){
-const history=document.getElementById("history");
-if(!tasks.length){
-history.textContent="لا توجد مهام بعد.";
-return;
-}
-history.innerHTML="";
-tasks.forEach(task=>{
-const item=document.createElement("div");
-item.className="card";
-const title=document.createElement("b");
-title.textContent=task.worker;
-const detail=document.createElement("p");
-detail.textContent=task.command;
-const date=document.createElement("small");
-date.textContent=task.date;
-item.append(title,detail,date);
-history.appendChild(item);
-});
-}
-renderHistory();
+renderLog();
 </script>
-
 </body>
 </html>
