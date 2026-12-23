@@ -4,86 +4,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MACHA AI - Company</title>
+<title>MACHA AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:20px}
-header{text-align:center;padding:25px;background:#17263b;border-radius:18px;margin-bottom:20px}
-h1{color:#42e8b5;margin:5px}
-p{color:#b9c8d9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:#1b2b42;border:1px solid #30445e;padding:18px 12px;border-radius:14px;text-align:center}
-.card h3{font-size:16px}
-.card button,button{background:#12b88a;color:#071b17;border:0;padding:11px 15px;border-radius:9px;font-weight:bold;cursor:pointer}
-button{margin-top:8px}
-#details{background:#1b2b42;margin-top:20px;padding:20px;border-radius:14px;display:none}
-input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #40516a;background:#101827;color:white}
-footer{text-align:center;color:#9baec2;padding:25px}
+body{margin:0;background:#0b1424;color:white;font-family:Arial;padding:18px}
+header,.panel{background:#172840;padding:20px;border-radius:16px;margin-bottom:18px}
+h1{color:#43e6b5;text-align:center}
+h2{font-size:20px}
+p{color:#b9c9dc}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#1b304b;padding:15px;border-radius:13px;border:1px solid #304b67}
+button{background:#20c997;border:0;padding:12px;border-radius:9px;font-weight:bold;cursor:pointer}
+.card button{width:100%}
+input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:9px;background:#0b1424;color:white;border:1px solid #40546c}
+#workspace{display:none}
+.small{font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>MACHA AI</h1>
-<p>الشركة الذكية - الإدارة العامة</p>
-<h2>مرحبا بك في شركتك يا أسامة</h2>
+<h2 style="text-align:center">الشركة الذكية المستقلة</h2>
+<p style="text-align:center">لوحة التحكم الرئيسية | 15 موظف AI</p>
 </header>
 
-<h2>لوحة إدارة العمال - 15 موظف AI</h2>
-<div class="grid" id="workers"></div>
+<div class="panel">
+<h2>المدير العام AI</h2>
+<p>إدارة العمال ومتابعة المهام والتقارير.</p>
+<button onclick="openWorker(0)">دخول المدير العام</button>
+</div>
 
-<section id="details">
-<h2 id="workerName"></h2>
-<p id="workerJob"></p>
-<textarea id="task" placeholder="اكتب المهمة المطلوبة من العامل..."></textarea>
-<button onclick="sendTask()">إرسال المهمة</button>
-<div id="result"></div>
-</section>
+<h2>فريق العمل</h2>
+<div class="grid" id="team"></div>
+
+<div class="panel" id="workspace">
+<h2 id="workerTitle"></h2>
+<p id="workerDescription"></p>
+<textarea id="command" rows="4" placeholder="اكتب المهمة المطلوبة..."></textarea>
+<button onclick="saveTask()">تسجيل المهمة</button>
+<p id="status"></p>
+</div>
+
+<div class="panel">
+<h2>سجل المهام</h2>
+<div id="history">لا توجد مهام بعد.</div>
+</div>
 
 <script>
-const team=[
+const employees=[
 ["المدير العام","إدارة الشركة وتوزيع المهام"],
 ["البيع والشراء","البحث عن المنتجات والأسعار"],
-["التجارة","إدارة عمليات البيع والطلبات"],
-["المحاسبة","حساب المداخيل والمصاريف"],
-["دراسة السوق","تحليل السوق والمنافسين"],
-["التسويق","إعداد الخطط التسويقية"],
-["صناعة الفيديو","إنشاء أفكار الفيديوهات"],
-["المونتاج","تخطيط تحرير الفيديوهات"],
-["التصميم","إعداد التصاميم والإعلانات"],
+["التجارة","إدارة المبيعات والطلبات"],
+["المحاسبة","حساب الأرباح والمصاريف"],
+["دراسة السوق","تحليل السوق والمنافسة"],
+["التسويق","إعداد الحملات التسويقية"],
+["صناعة الفيديو","إعداد محتوى الفيديو"],
+["المونتاج","تحرير الفيديوهات"],
+["التصميم","إنشاء الصور والإعلانات"],
 ["كتابة المحتوى","كتابة النصوص والسيناريوهات"],
-["التواصل","إعداد ردود الحرفاء"],
-["النشر","تنظيم المحتوى والمنشورات"],
-["البحث والتطوير","اقتراح المشاريع الجديدة"],
+["التواصل","إعداد ردود العملاء"],
+["النشر","تنظيم المنشورات"],
+["البحث والتطوير","ابتكار أفكار جديدة"],
 ["مراقبة الجودة","مراجعة الأعمال"],
 ["المساعد التنفيذي","متابعة المهام والتقارير"]
 ];
 
-let selected=null;
-const workers=document.getElementById("workers");
+let currentWorker=0;
+let tasks=JSON.parse(localStorage.getItem("macha_tasks")||"[]");
 
-team.forEach((w,i)=>{
-let div=document.createElement("div");
-div.className="card";
-div.innerHTML=`<h3>🤖 ${w[0]}</h3><p>الموظف رقم ${i+1}</p><button onclick="openWorker(${i})">فتح الموظف</button>`;
-workers.appendChild(div);
+const team=document.getElementById("team");
+
+employees.forEach((employee,index)=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=
+"<h3>🤖 "+employee[0]+"</h3>"+
+"<p class='small'>"+employee[1]+"</p>";
+const button=document.createElement("button");
+button.textContent="فتح الموظف";
+button.onclick=()=>openWorker(index);
+card.appendChild(button);
+team.appendChild(card);
 });
 
-function openWorker(i){
-selected=i;
-document.getElementById("details").style.display="block";
-document.getElementById("workerName").textContent=team[i][0];
-document.getElementById("workerJob").textContent=team[i][1];
-document.getElementById("result").textContent="";
-document.getElementById("details").scrollIntoView({behavior:"smooth"});
+function openWorker(index){
+currentWorker=index;
+document.getElementById("workspace").style.display="block";
+document.getElementById("workerTitle").textContent=employees[index][0];
+document.getElementById("workerDescription").textContent=employees[index][1];
+document.getElementById("status").textContent="";
+document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
 }
 
-function sendTask(){
-let task=document.getElementById("task").value.trim();
-if(!task){alert("اكتب المهمة أولا");return;}
-document.getElementById("result").innerHTML=
-"<p>تم تسجيل المهمة محليا للموظف: "+team[selected][0]+"</p><p>المهمة: "+task+"</p><p>هذه نسخة أولية. يلزم ربط خدمة AI لتنفيذ المهمة فعليا.</p>";
+function saveTask(){
+const command=document.getElementById("command").value.trim();
+if(!command)return alert("اكتب المهمة أولا");
+
+tasks.unshift({
+worker:employees[currentWorker][0],
+command:command,
+date:new Date().toLocaleString("ar-TN")
+});
+
+localStorage.setItem("macha_tasks",JSON.stringify(tasks));
+document.getElementById("command").value="";
+document.getElementById("status").textContent="تم تسجيل المهمة بنجاح.";
+renderHistory();
 }
+
+function renderHistory(){
+const history=document.getElementById("history");
+if(!tasks.length){
+history.textContent="لا توجد مهام بعد.";
+return;
+}
+history.innerHTML="";
+tasks.forEach(task=>{
+const item=document.createElement("div");
+item.className="card";
+const title=document.createElement("b");
+title.textContent=task.worker;
+const detail=document.createElement("p");
+detail.textContent=task.command;
+const date=document.createElement("small");
+date.textContent=task.date;
+item.append(title,detail,date);
+history.appendChild(item);
+});
+}
+renderHistory();
 </script>
-<footer>MACHA AI © 2026</footer>
+
 </body>
 </html>
