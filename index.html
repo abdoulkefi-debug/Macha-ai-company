@@ -4,67 +4,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MACHA COMPANY AI</title>
+<title>MACHA AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:white;font-family:Arial;text-align:center}
-header{padding:35px 15px;background:#10243b}
-h1{color:#35d6a0;font-size:30px}
-.container{padding:25px;max-width:600px;margin:auto}
-.card{background:#14283d;border:1px solid #29445e;border-radius:15px;padding:22px;margin:15px 0}
-.number{font-size:28px;color:#35d6a0;font-weight:bold}
-button{background:#20c997;color:#07111f;border:0;padding:15px 30px;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
-#panel{display:none}
-input{padding:13px;border-radius:8px;border:0;width:85%;margin:12px}
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#20d99a}
+h2{color:#20d99a}
+.card{background:#1d2b40;padding:24px;margin:15px auto;border-radius:15px;max-width:500px;border:1px solid #30445d}
+button{background:#10b981;color:#071b16;border:0;border-radius:10px;padding:15px;margin:8px;width:90%;font-size:17px;font-weight:bold;cursor:pointer}
+.back{background:#334155;color:white}
+.page{display:none}
+.active{display:block}
+p{font-size:18px}
 </style>
 </head>
 <body>
-<header>
-<h1>MACHA COMPANY AI</h1>
-<p>الشركة الذكية لإدارة الأعمال</p>
-</header>
-<div class="container" id="home">
-<div class="card">
-<h2>المدير</h2>
-<div class="number">OSAMA</div>
+
+<div id="home" class="page active">
+<h1>MACHA AI</h1>
+<p>مرحبا بك في شركة MACHA AI</p>
+<div class="card"><h2>المدير العام</h2><p>وسام الكافي</p><button onclick="show('manager')">دخول المدير</button></div>
+<div class="card"><h2>العمّال</h2><p>15 موظف</p><button onclick="show('workers')">إدارة العمّال</button></div>
+<div class="card"><h2>الكابيتال</h2><p>رأس مال الشركة</p><button onclick="show('capital')">دخول الكابيتال</button></div>
+<button onclick="show('company')">الدخول إلى الشركة</button>
 </div>
-<div class="card">
-<h2>العمال</h2>
-<div class="number">15</div>
+
+<div id="manager" class="page">
+<h1>لوحة المدير العام</h1>
+<div class="card"><h2>وسام الكافي</h2><p>المدير العام لشركة MACHA AI</p></div>
+<button onclick="show('workers')">إدارة العمّال</button>
+<button onclick="show('capital')">إدارة الكابيتال</button>
+<button class="back" onclick="show('home')">العودة للرئيسية</button>
 </div>
-<div class="card">
-<h2>رأس المال</h2>
-<div class="number">0 دينار</div>
+
+<div id="workers" class="page">
+<h1>إدارة العمّال</h1>
+<div class="card"><h2>عدد الموظفين: 15</h2><p>فضاء إدارة الموظفين</p><p>إضافة ومتابعة الموظفين قريباً</p></div>
+<button class="back" onclick="show('home')">العودة للرئيسية</button>
 </div>
-<div class="card">
-<h2>هدف الربح اليومي</h2>
-<div class="number">500 دينار</div>
+
+<div id="capital" class="page">
+<h1>كابيتال الشركة</h1>
+<div class="card"><h2>رأس المال</h2><p>فضاء الحسابات المالية</p><p>المداخيل والمصاريف والأرباح</p></div>
+<button class="back" onclick="show('home')">العودة للرئيسية</button>
 </div>
-<button onclick="enterCompany()">الدخول إلى الشركة</button>
+
+<div id="company" class="page">
+<h1>مرحبا بك داخل الشركة</h1>
+<div class="card"><h2>MACHA AI</h2><p>الشركة جاهزة للعمل</p><p>فضاء العمل الداخلي</p></div>
+<button onclick="show('manager')">المدير</button>
+<button onclick="show('workers')">العمّال</button>
+<button onclick="show('capital')">الكابيتال</button>
+<button class="back" onclick="show('home')">العودة للرئيسية</button>
 </div>
-<div class="container" id="panel">
-<div class="card">
-<h2>مرحبا بك في شركة MACHA AI</h2>
-<p>لوحة إدارة الشركة</p>
-</div>
-<div class="card">
-<h3>المدير العام</h3>
-<p>أسامة الكافي</p>
-</div>
-<div class="card">
-<h3>فريق العمل</h3>
-<p>15 موظفاً افتراضياً</p>
-</div>
-<div class="card">
-<h3>حالة الشركة</h3>
-<p>واجهة الشركة جاهزة</p>
-</div>
-<button onclick="location.reload()">العودة للرئيسية</button>
-</div>
+
 <script>
-function enterCompany(){
-document.getElementById('home').style.display='none';
-document.getElementById('panel').style.display='block';
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
 }
 </script>
 </body>
