@@ -4,119 +4,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MACHA AI COMPANY</title>
+<title>MACHA COMPANY AI</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#101827;
- color:white;
- font-family:Arial;
- text-align:center;
- padding:20px;
-}
-header{
- background:#172b46;
- padding:30px 10px;
- border-radius:15px;
-}
-h1{color:#42d9ff}
-.container{max-width:650px;margin:25px auto}
-.card{
- background:#1d2c42;
- padding:22px;
- margin:15px 0;
- border-radius:14px;
- border:1px solid #344c68;
-}
-h2{color:#42d9ff}
-button{
- background:#08a878;
- color:white;
- border:0;
- padding:15px 25px;
- border-radius:10px;
- font-size:18px;
- cursor:pointer;
-}
-input{
- width:90%;
- padding:12px;
- margin:8px;
- border-radius:8px;
- border:0;
-}
-.hidden{display:none}
+body{margin:0;background:#07111f;color:white;font-family:Arial;text-align:center}
+header{padding:35px 15px;background:#10243b}
+h1{color:#35d6a0;font-size:30px}
+.container{padding:25px;max-width:600px;margin:auto}
+.card{background:#14283d;border:1px solid #29445e;border-radius:15px;padding:22px;margin:15px 0}
+.number{font-size:28px;color:#35d6a0;font-weight:bold}
+button{background:#20c997;color:#07111f;border:0;padding:15px 30px;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+#panel{display:none}
+input{padding:13px;border-radius:8px;border:0;width:85%;margin:12px}
 </style>
 </head>
 <body>
-
 <header>
-<h1>MACHA AI COMPANY</h1>
+<h1>MACHA COMPANY AI</h1>
 <p>الشركة الذكية لإدارة الأعمال</p>
 </header>
-
 <div class="container" id="home">
 <div class="card">
-<h2>👨‍💼 المدير</h2>
-<p>المدير العام للشركة</p>
+<h2>المدير</h2>
+<div class="number">OSAMA</div>
 </div>
-
-<div class="card">
-<h2>👥 العمال</h2>
-<p>15 موظف افتراضي</p>
-</div>
-
-<div class="card">
-<h2>💰 CAPITAL</h2>
-<p>رأس المال: 0 دينار</p>
-</div>
-
-<button onclick="enterCompany()">الدخول إلى الشركة</button>
-</div>
-
-<div class="container hidden" id="dashboard">
-<h2>مرحبا بك في MACHA AI</h2>
-
-<div class="card">
-<h2>لوحة المدير</h2>
-<p>إدارة الشركة والمهام</p>
-</div>
-
 <div class="card">
 <h2>العمال</h2>
-<p>15 موظف افتراضي</p>
+<div class="number">15</div>
 </div>
-
 <div class="card">
 <h2>رأس المال</h2>
-<p>0 دينار</p>
+<div class="number">0 دينار</div>
 </div>
-
 <div class="card">
-<h2>الأرباح اليومية</h2>
-<p>الهدف: 500 دينار</p>
-<p>الأرباح الفعلية: 0 دينار</p>
+<h2>هدف الربح اليومي</h2>
+<div class="number">500 دينار</div>
 </div>
-
+<button onclick="enterCompany()">الدخول إلى الشركة</button>
+</div>
+<div class="container" id="panel">
 <div class="card">
-<h2>المهام</h2>
-<p>متابعة الأعمال والمشاريع</p>
+<h2>مرحبا بك في شركة MACHA AI</h2>
+<p>لوحة إدارة الشركة</p>
 </div>
-
-<button onclick="goBack()">العودة للرئيسية</button>
+<div class="card">
+<h3>المدير العام</h3>
+<p>أسامة الكافي</p>
 </div>
-
+<div class="card">
+<h3>فريق العمل</h3>
+<p>15 موظفاً افتراضياً</p>
+</div>
+<div class="card">
+<h3>حالة الشركة</h3>
+<p>واجهة الشركة جاهزة</p>
+</div>
+<button onclick="location.reload()">العودة للرئيسية</button>
+</div>
 <script>
 function enterCompany(){
- document.getElementById('home').classList.add('hidden');
- document.getElementById('dashboard').classList.remove('hidden');
-}
-function goBack(){
- document.getElementById('dashboard').classList.add('hidden');
- document.getElementById('home').classList.remove('hidden');
+document.getElementById('home').style.display='none';
+document.getElementById('panel').style.display='block';
 }
 </script>
-
 </body>
 </html>
