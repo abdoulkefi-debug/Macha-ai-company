@@ -3,67 +3,87 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MACHA AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MACHA AI - Company</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center;padding:20px}
-h1{color:#20d99a}
-h2{color:#20d99a}
-.card{background:#1d2b40;padding:24px;margin:15px auto;border-radius:15px;max-width:500px;border:1px solid #30445d}
-button{background:#10b981;color:#071b16;border:0;border-radius:10px;padding:15px;margin:8px;width:90%;font-size:17px;font-weight:bold;cursor:pointer}
-.back{background:#334155;color:white}
-.page{display:none}
-.active{display:block}
-p{font-size:18px}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:25px;background:#17263b;border-radius:18px;margin-bottom:20px}
+h1{color:#42e8b5;margin:5px}
+p{color:#b9c8d9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:#1b2b42;border:1px solid #30445e;padding:18px 12px;border-radius:14px;text-align:center}
+.card h3{font-size:16px}
+.card button,button{background:#12b88a;color:#071b17;border:0;padding:11px 15px;border-radius:9px;font-weight:bold;cursor:pointer}
+button{margin-top:8px}
+#details{background:#1b2b42;margin-top:20px;padding:20px;border-radius:14px;display:none}
+input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #40516a;background:#101827;color:white}
+footer{text-align:center;color:#9baec2;padding:25px}
 </style>
 </head>
 <body>
-
-<div id="home" class="page active">
+<header>
 <h1>MACHA AI</h1>
-<p>مرحبا بك في شركة MACHA AI</p>
-<div class="card"><h2>المدير العام</h2><p>وسام الكافي</p><button onclick="show('manager')">دخول المدير</button></div>
-<div class="card"><h2>العمّال</h2><p>15 موظف</p><button onclick="show('workers')">إدارة العمّال</button></div>
-<div class="card"><h2>الكابيتال</h2><p>رأس مال الشركة</p><button onclick="show('capital')">دخول الكابيتال</button></div>
-<button onclick="show('company')">الدخول إلى الشركة</button>
-</div>
+<p>الشركة الذكية - الإدارة العامة</p>
+<h2>مرحبا بك في شركتك يا أسامة</h2>
+</header>
 
-<div id="manager" class="page">
-<h1>لوحة المدير العام</h1>
-<div class="card"><h2>وسام الكافي</h2><p>المدير العام لشركة MACHA AI</p></div>
-<button onclick="show('workers')">إدارة العمّال</button>
-<button onclick="show('capital')">إدارة الكابيتال</button>
-<button class="back" onclick="show('home')">العودة للرئيسية</button>
-</div>
+<h2>لوحة إدارة العمال - 15 موظف AI</h2>
+<div class="grid" id="workers"></div>
 
-<div id="workers" class="page">
-<h1>إدارة العمّال</h1>
-<div class="card"><h2>عدد الموظفين: 15</h2><p>فضاء إدارة الموظفين</p><p>إضافة ومتابعة الموظفين قريباً</p></div>
-<button class="back" onclick="show('home')">العودة للرئيسية</button>
-</div>
-
-<div id="capital" class="page">
-<h1>كابيتال الشركة</h1>
-<div class="card"><h2>رأس المال</h2><p>فضاء الحسابات المالية</p><p>المداخيل والمصاريف والأرباح</p></div>
-<button class="back" onclick="show('home')">العودة للرئيسية</button>
-</div>
-
-<div id="company" class="page">
-<h1>مرحبا بك داخل الشركة</h1>
-<div class="card"><h2>MACHA AI</h2><p>الشركة جاهزة للعمل</p><p>فضاء العمل الداخلي</p></div>
-<button onclick="show('manager')">المدير</button>
-<button onclick="show('workers')">العمّال</button>
-<button onclick="show('capital')">الكابيتال</button>
-<button class="back" onclick="show('home')">العودة للرئيسية</button>
-</div>
+<section id="details">
+<h2 id="workerName"></h2>
+<p id="workerJob"></p>
+<textarea id="task" placeholder="اكتب المهمة المطلوبة من العامل..."></textarea>
+<button onclick="sendTask()">إرسال المهمة</button>
+<div id="result"></div>
+</section>
 
 <script>
-function show(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+const team=[
+["المدير العام","إدارة الشركة وتوزيع المهام"],
+["البيع والشراء","البحث عن المنتجات والأسعار"],
+["التجارة","إدارة عمليات البيع والطلبات"],
+["المحاسبة","حساب المداخيل والمصاريف"],
+["دراسة السوق","تحليل السوق والمنافسين"],
+["التسويق","إعداد الخطط التسويقية"],
+["صناعة الفيديو","إنشاء أفكار الفيديوهات"],
+["المونتاج","تخطيط تحرير الفيديوهات"],
+["التصميم","إعداد التصاميم والإعلانات"],
+["كتابة المحتوى","كتابة النصوص والسيناريوهات"],
+["التواصل","إعداد ردود الحرفاء"],
+["النشر","تنظيم المحتوى والمنشورات"],
+["البحث والتطوير","اقتراح المشاريع الجديدة"],
+["مراقبة الجودة","مراجعة الأعمال"],
+["المساعد التنفيذي","متابعة المهام والتقارير"]
+];
+
+let selected=null;
+const workers=document.getElementById("workers");
+
+team.forEach((w,i)=>{
+let div=document.createElement("div");
+div.className="card";
+div.innerHTML=`<h3>🤖 ${w[0]}</h3><p>الموظف رقم ${i+1}</p><button onclick="openWorker(${i})">فتح الموظف</button>`;
+workers.appendChild(div);
+});
+
+function openWorker(i){
+selected=i;
+document.getElementById("details").style.display="block";
+document.getElementById("workerName").textContent=team[i][0];
+document.getElementById("workerJob").textContent=team[i][1];
+document.getElementById("result").textContent="";
+document.getElementById("details").scrollIntoView({behavior:"smooth"});
+}
+
+function sendTask(){
+let task=document.getElementById("task").value.trim();
+if(!task){alert("اكتب المهمة أولا");return;}
+document.getElementById("result").innerHTML=
+"<p>تم تسجيل المهمة محليا للموظف: "+team[selected][0]+"</p><p>المهمة: "+task+"</p><p>هذه نسخة أولية. يلزم ربط خدمة AI لتنفيذ المهمة فعليا.</p>";
 }
 </script>
+<footer>MACHA AI © 2026</footer>
 </body>
 </html>
