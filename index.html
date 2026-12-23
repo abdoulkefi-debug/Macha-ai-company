@@ -1,85 +1,217 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Macha Company AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macha AI - إدارة الشركة</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial}
-header{background:#17263c;padding:22px;text-align:center}
-h1{color:#43e6b0;margin:5px}
-main{padding:16px;max-width:850px;margin:auto}
-.card{background:#1c2c43;padding:18px;margin:12px 0;border-radius:14px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#263c57;padding:16px;border-radius:12px;text-align:center}
-button{background:#18b98b;color:#071b17;border:0;padding:12px;border-radius:9px;font-weight:bold;cursor:pointer;margin:4px}
-input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:0}
-small{color:#b9c8da}
+body{margin:0;background:#071321;color:white;font-family:Arial,sans-serif}
+header{background:#10263b;padding:22px;text-align:center;border-bottom:2px solid #12c9b0}
+header h1{margin:0;color:#20dbc1;font-size:28px}
+header p{color:#a9c2d3}
+main{max-width:1050px;margin:auto;padding:20px}
+h2{color:#20dbc1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:#12283c;border:1px solid #24465d;border-radius:14px;padding:20px;margin-bottom:15px}
+.number{font-size:27px;color:#20dbc1;font-weight:bold;margin-top:12px}
+button{background:#10bda7;color:#061b24;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{background:#48ead2}
+input,select{width:100%;padding:12px;margin:7px 0;background:#091a29;color:white;border:1px solid #31516a;border-radius:8px}
+.item{background:#0b1c2b;padding:13px;border-radius:9px;margin:8px 0;border:1px solid #29475c}
+small{color:#9eb8c9}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px}
+section{margin-top:22px}
+.hidden{display:none}
+.status{color:#20dbc1}
+footer{text-align:center;padding:25px;color:#829bab}
 </style>
 </head>
 <body>
+
 <header>
 <h1>MACHA COMPANY AI</h1>
-<p>شركة أسامة الكافي الذكية</p>
-<small>نظام إدارة الشركة والموظفين</small>
+<p>نظام الإدارة الذكية للشركة</p>
 </header>
+
 <main>
-<div class="stats">
-<div class="stat">المدير العام<br><h3>أسامة الكافي</h3></div>
-<div class="stat">الموظفون<br><h3>15</h3></div>
-<div class="stat">المهام<br><h3 id="count">0</h3></div>
-<div class="stat">المهام المكتملة<br><h3 id="done">0</h3></div>
+<div id="home">
+<h2>مرحبا بك في شركة MACHA AI</h2>
+<div class="grid">
+<div class="card">المدير العام<div class="number">OSAMA</div></div>
+<div class="card">الموظفون<div class="number">15</div></div>
+<div class="card">رأس المال<div class="number" id="homeCapital">0 د.ت</div></div>
+<div class="card">حالة الشركة<div class="number">جاهزة</div></div>
+</div>
+<button onclick="enterCompany()">الدخول إلى الشركة</button>
 </div>
 
+<div id="dashboard" class="hidden">
+<h2>لوحة تحكم المدير العام</h2>
+<p>مرحبا أسامة الكافي، أنت المدير العام.</p>
+
+<nav>
+<button onclick="showPage('overview')">الرئيسية</button>
+<button onclick="showPage('employees')">الموظفون</button>
+<button onclick="showPage('tasks')">المهام</button>
+<button onclick="showPage('projects')">المشاريع</button>
+<button onclick="showPage('finance')">رأس المال</button>
+</nav>
+
+<div id="overview" class="page">
+<div class="grid">
+<div class="card">عدد الموظفين<div class="number">15</div></div>
+<div class="card">المهام<div class="number" id="taskCount">0</div></div>
+<div class="card">المهام المكتملة<div class="number" id="doneCount">0</div></div>
+<div class="card">المشاريع<div class="number" id="projectCount">0</div></div>
+<div class="card">رأس المال<div class="number" id="capitalDisplay">0 د.ت</div></div>
+</div>
 <div class="card">
-<h2>المدير العام AI</h2>
-<p>إدارة الشركة وتوزيع المهام</p>
-<textarea id="command" placeholder="اكتب المهمة هنا..."></textarea>
-<button onclick="addTask()">تسجيل المهمة</button>
+<h3>حالة الشركة</h3>
+<p class="status">● النظام يعمل</p>
+<p>نظام إدارة الشركة جاهز لاستقبال البيانات والمهام.</p>
+</div>
 </div>
 
-<div class="card">
-<h2>فريق العمل – 15 موظف</h2>
-<div id="workers"></div>
+<div id="employees" class="page hidden">
+<h2>إدارة الموظفين</h2>
+<div id="employeeList"></div>
 </div>
 
+<div id="tasks" class="page hidden">
+<h2>إدارة المهام</h2>
 <div class="card">
-<h2>سجل المهام</h2>
-<div id="tasks"></div>
+<input id="taskInput" placeholder="اكتب المهمة الجديدة">
+<button onclick="addTask()">إضافة مهمة</button>
+</div>
+<div id="taskList"></div>
 </div>
 
+<div id="projects" class="page hidden">
+<h2>إدارة المشاريع</h2>
 <div class="card">
-<h2>المالية</h2>
-<p>رأس المال: <span id="capital">0</span> د.ت</p>
-<input id="money" type="number" placeholder="أدخل رأس المال بالدينار">
-<button onclick="saveMoney()">حفظ رأس المال</button>
+<input id="projectInput" placeholder="اسم المشروع الجديد">
+<button onclick="addProject()">إضافة مشروع</button>
+</div>
+<div id="projectList"></div>
+</div>
+
+<div id="finance" class="page hidden">
+<h2>إدارة رأس المال</h2>
+<div class="card">
+<p>رأس المال الحالي</p>
+<div class="number" id="financeCapital">0 د.ت</div>
+<input id="capitalInput" type="number" min="0" placeholder="أدخل رأس المال">
+<button onclick="saveCapital()">حفظ رأس المال</button>
+</div>
+</div>
+
+<button onclick="goHome()">العودة إلى الصفحة الرئيسية</button>
 </div>
 </main>
 
+<footer>MACHA AI © 2026 - جميع الحقوق محفوظة</footer>
+
 <script>
-let names=["مدير العمليات","مدير التسويق","مدير المبيعات","مدير المالية","مدير الإنتاج","مدير الموارد البشرية","مسؤول العملاء","مسؤول التخطيط","مسؤول الجودة","مسؤول البحث","مسؤول المشاريع","مسؤول التقنية","مسؤول المخزون","مسؤول التقارير","مساعد المدير"];
-let tasks=JSON.parse(localStorage.getItem("macha_tasks")||"[]");
-let capital=Number(localStorage.getItem("macha_capital")||0);
-function save(){localStorage.setItem("macha_tasks",JSON.stringify(tasks))}
+const workers=[
+"المدير العام","مدير العمليات","مدير المشاريع",
+"مدير التسويق","مدير المبيعات","مدير المالية",
+"مسؤول الموارد البشرية","باحث السوق","محلل البيانات",
+"مسؤول التطوير","مسؤول الجودة","مسؤول العملاء",
+"مسؤول الإنتاج","مسؤول التخطيط","مساعد المدير"
+];
+
+let tasks=JSON.parse(localStorage.getItem("machaTasks")||"[]");
+let projects=JSON.parse(localStorage.getItem("machaProjects")||"[]");
+let capital=Number(localStorage.getItem("machaCapital")||0);
+
+function save(){
+localStorage.setItem("machaTasks",JSON.stringify(tasks));
+localStorage.setItem("machaProjects",JSON.stringify(projects));
+localStorage.setItem("machaCapital",capital);
+}
+
+function enterCompany(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+render();
+}
+
+function goHome(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+render();
+}
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
 function render(){
-document.getElementById("workers").innerHTML=names.map((n,i)=>`<div class="card"><b>${i+1}. ${n}</b><br><small>الحالة: جاهز لاستقبال المهام</small></div>`).join("");
-document.getElementById("tasks").innerHTML=tasks.map((t,i)=>`<div class="card">${t.name}<br><small>${t.date}</small><br><b>${t.done?"مكتملة":"قيد الانتظار"}</b><br><button onclick="finish(${i})">إنهاء المهمة</button></div>`).join("")||"لا توجد مهام";
-document.getElementById("count").textContent=tasks.length;
-document.getElementById("done").textContent=tasks.filter(t=>t.done).length;
-document.getElementById("capital").textContent=capital;
+document.getElementById("employeeList").innerHTML=workers.map((w,i)=>
+`<div class="item"><b>${i+1}. ${w}</b><br><small>موظف في شركة Macha AI</small></div>`
+).join("");
+
+document.getElementById("taskList").innerHTML=tasks.map((t,i)=>
+`<div class="item">
+${t.name}<br>
+<small>الحالة: ${t.done?"مكتملة":"قيد الانتظار"}</small><br>
+<button onclick="toggleTask(${i})">${t.done?"إعادة فتح":"إنهاء المهمة"}</button>
+<button onclick="deleteTask(${i})">حذف</button>
+</div>`
+).join("")||"<p>لا توجد مهام حاليا.</p>";
+
+document.getElementById("projectList").innerHTML=projects.map((p,i)=>
+`<div class="item">${p}<button onclick="deleteProject(${i})">حذف</button></div>`
+).join("")||"<p>لا توجد مشاريع حاليا.</p>";
+
+document.getElementById("taskCount").textContent=tasks.length;
+document.getElementById("doneCount").textContent=tasks.filter(t=>t.done).length;
+document.getElementById("projectCount").textContent=projects.length;
+
+["capitalDisplay","financeCapital","homeCapital"].forEach(id=>{
+document.getElementById(id).textContent=capital+" د.ت";
+});
 }
+
 function addTask(){
-let v=document.getElementById("command").value.trim();
-if(!v)return alert("اكتب المهمة أولا");
-tasks.unshift({name:v,date:new Date().toLocaleString("ar-TN"),done:false});
-save();document.getElementById("command").value="";render();
+let v=document.getElementById("taskInput").value.trim();
+if(!v)return;
+tasks.push({name:v,done:false});
+document.getElementById("taskInput").value="";
+save();render();
 }
-function finish(i){tasks[i].done=true;save();render()}
-function saveMoney(){
-capital=Number(document.getElementById("money").value)||0;
-localStorage.setItem("macha_capital",capital);render();
+
+function toggleTask(i){
+tasks[i].done=!tasks[i].done;
+save();render();
 }
+
+function deleteTask(i){
+tasks.splice(i,1);save();render();
+}
+
+function addProject(){
+let v=document.getElementById("projectInput").value.trim();
+if(!v)return;
+projects.push(v);
+document.getElementById("projectInput").value="";
+save();render();
+}
+
+function deleteProject(i){
+projects.splice(i,1);save();render();
+}
+
+function saveCapital(){
+let v=Number(document.getElementById("capitalInput").value);
+if(v<0||!Number.isFinite(v))return;
+capital=v;
+save();render();
+}
+
 render();
 </script>
 </body>
