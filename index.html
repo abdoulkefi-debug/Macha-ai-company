@@ -3,100 +3,99 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Macha Company AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MACHA AI COMPANY</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:18px}
-h1,h2{text-align:center}
-h1{color:#35d399}
-.card{background:#1d2b40;border:1px solid #34445c;border-radius:15px;padding:18px;margin:15px 0}
-button{background:#10b981;color:white;border:0;padding:14px;border-radius:10px;font-size:16px;width:100%;margin-top:10px}
-input,textarea{width:100%;padding:14px;border-radius:9px;border:0;margin-top:10px;font-size:16px}
-.worker{background:#293c54;padding:12px;margin:8px 0;border-radius:9px}
-.page{display:none}
-.page.active{display:block}
-.back{background:#475569}
-#log{white-space:pre-wrap;line-height:1.8}
+body{margin:0;background:#101827;color:white;font-family:Arial;padding:15px}
+h1{text-align:center;color:#34d399}
+.card{background:#1e293b;padding:18px;border-radius:15px;margin:14px 0}
+button{width:100%;padding:14px;background:#10b981;color:white;border:0;border-radius:10px;margin-top:10px;font-size:16px}
+input,textarea{width:100%;padding:13px;border:0;border-radius:8px;margin-top:10px;box-sizing:border-box;font-size:16px}
+.page{display:none}.active{display:block}
+.worker{padding:12px;background:#334155;margin:8px 0;border-radius:8px}
+.small{color:#a7f3d0}
 </style>
 </head>
 <body>
 
 <div id="home" class="page active">
-<h1>MACHA COMPANY AI</h1>
+<h1>MACHA AI</h1>
 <div class="card">
-<h2>المدير العام</h2>
-<p>المدير العام الذكي للشركة</p>
-<button onclick="showPage('manager')">الدخول للمدير العام</button>
+<h2>مرحبا بك أسامة الكافي</h2>
+<p>المدير العام للشركة</p>
+<p class="small">15 عامل تحت إشرافك</p>
+<button onclick="go('manager')">الدخول للمدير العام</button>
 </div>
 <div class="card">
-<h2>15 عامل AI</h2>
-<p>فريق العمل التابع للمدير العام</p>
-<button onclick="showPage('workers')">الدخول للعمال</button>
+<h2>فريق العمل</h2>
+<button onclick="go('workers')">مشاهدة 15 عامل</button>
 </div>
 <div class="card">
 <h2>سجل المهام</h2>
-<button onclick="showPage('history')">عرض سجل المهام</button>
+<button onclick="go('history')">فتح سجل المهام</button>
 </div>
 </div>
 
 <div id="manager" class="page">
 <h1>المدير العام AI</h1>
 <div class="card">
-<h2>مرحبا بك يا مدير الشركة</h2>
-<p>اكتب الأمر الذي تريد من المدير العام تنظيمه.</p>
-<textarea id="command" rows="4" placeholder="اكتب مهمتك هنا..."></textarea>
-<button onclick="sendTask()">إرسال الأمر للمدير العام</button>
-<p id="answer"></p>
+<h2>أسامة الكافي</h2>
+<p>أعطني أمرك وسأقسمه إلى مهام للموظفين.</p>
+<textarea id="task" rows="4" placeholder="اكتب الأمر هنا..."></textarea>
+<button onclick="send()">إرسال الأمر</button>
+<div id="result"></div>
 </div>
-<button class="back" onclick="showPage('home')">العودة للرئيسية</button>
+<button onclick="go('home')">الرئيسية</button>
 </div>
 
 <div id="workers" class="page">
-<h1>فريق 15 عامل AI</h1>
-<div id="workerList"></div>
-<button class="back" onclick="showPage('home')">العودة للرئيسية</button>
+<h1>15 عامل AI</h1>
+<div id="team"></div>
+<button onclick="go('home')">الرئيسية</button>
 </div>
 
 <div id="history" class="page">
 <h1>سجل المهام</h1>
-<div class="card" id="log">لا توجد مهام مسجلة.</div>
-<button class="back" onclick="showPage('home')">العودة للرئيسية</button>
+<div class="card" id="records"></div>
+<button onclick="go('home')">الرئيسية</button>
 </div>
 
 <script>
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+const names=[
+"التخطيط","التسويق","المبيعات","المالية","الإنتاج",
+"الجودة","البحث","التطوير","خدمة العملاء","الموارد البشرية",
+"المخزون","التوزيع","المشاريع","التحليل","مساعد المدير"
+];
+
+function go(id){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 }
-const workers=[
-"مسؤول التخطيط","مسؤول التسويق","مسؤول المبيعات",
-"مسؤول المالية","مسؤول الإنتاج","مسؤول الجودة",
-"مسؤول البحث","مسؤول التطوير","مسؤول العملاء",
-"مسؤول الموارد البشرية","مسؤول المخزون","مسؤول التوزيع",
-"مسؤول المشاريع","مسؤول التحليل","مساعد المدير العام"
-];
-document.getElementById('workerList').innerHTML=
-workers.map((w,i)=>'<div class="worker">العامل '+(i+1)+' : '+w+'</div>').join('');
 
-function sendTask(){
-let task=document.getElementById('command').value.trim();
-if(!task){alert('اكتب الأمر أولا');return;}
-let tasks=JSON.parse(localStorage.getItem('machaTasks')||'[]');
-tasks.unshift({task:task,date:new Date().toLocaleString('ar-TN')});
-localStorage.setItem('machaTasks',JSON.stringify(tasks));
-document.getElementById('answer').innerText=
-'تم تسجيل الأمر بنجاح وإضافته إلى سجل المهام. يلزم ربط الذكاء الاصطناعي لتنفيذ الأمر فعليا.';
-document.getElementById('command').value='';
-renderLog();
+document.getElementById('team').innerHTML=names.map((n,i)=>
+'<div class="worker">العامل '+(i+1)+' — '+n+'<br><small>تحت إشراف المدير العام</small></div>'
+).join('');
+
+function send(){
+let task=document.getElementById('task').value.trim();
+if(!task){alert('اكتب الأمر أولا');return}
+let list=JSON.parse(localStorage.getItem('macha')||'[]');
+list.unshift({task,date:new Date().toLocaleString('ar-TN')});
+localStorage.setItem('macha',JSON.stringify(list));
+document.getElementById('result').innerHTML=
+'<p class="small">تم تسجيل الأمر بنجاح.</p>'+
+'<p>المهمة محفوظة في سجل الشركة. يلزم ربط خدمة AI لتنفيذها فعلياً.</p>';
+document.getElementById('task').value='';
+showRecords();
 }
-function renderLog(){
-let tasks=JSON.parse(localStorage.getItem('machaTasks')||'[]');
-document.getElementById('log').innerHTML=tasks.length?
-tasks.map((t,i)=>(i+1)+'. '+t.task+'<br><small>'+t.date+'</small>').join('<hr>'):
-'لا توجد مهام مسجلة.';
+
+function showRecords(){
+let list=JSON.parse(localStorage.getItem('macha')||'[]');
+document.getElementById('records').innerHTML=list.length?
+list.map((x,i)=>'<p>'+(i+1)+'. '+x.task+'<br><small>'+x.date+'</small></p><hr>').join(''):
+'لا توجد مهام.';
 }
-renderLog();
+showRecords();
 </script>
 </body>
 </html>
