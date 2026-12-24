@@ -1,185 +1,106 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Macha AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macha AI - Company Dashboard</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071321;color:white;font-family:Arial}
-header{background:#10283d;padding:22px;text-align:center;border-bottom:2px solid #10d6b6}
-h1,h2{color:#16d9bb}
-main{max-width:1050px;margin:auto;padding:18px}
-.card{background:#132c42;border:1px solid #28506a;border-radius:13px;padding:18px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-button{background:#12c9a9;color:#061923;border:0;border-radius:8px;padding:11px;margin:4px;font-weight:bold;cursor:pointer}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#091a29;color:white;border:1px solid #31516a;border-radius:8px}
-.number{font-size:26px;color:#18dfc0;font-weight:bold}
-.item{background:#091b2b;padding:13px;margin:8px 0;border-radius:8px}
-.hidden{display:none}
-nav{display:flex;flex-wrap:wrap;gap:5px}
-.status{color:#20d9ba}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+header{background:#151d33;padding:22px;text-align:center;border-bottom:1px solid #293653}
+header h1{margin:0;color:#54d6b1}
+header p{color:#aab5ca}
+.container{padding:20px;max-width:1000px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#18233b;padding:20px;border-radius:12px;border:1px solid #293653;margin-bottom:14px}
+.card h2{color:#54d6b1;font-size:18px}
+.number{font-size:30px;font-weight:bold}
+button{background:#54d6b1;color:#07131b;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;margin:5px;cursor:pointer}
+input{padding:12px;border-radius:8px;border:0;width:100%;margin:10px 0;background:#25334e;color:white}
+#log{background:#0b1428;padding:12px;border-radius:8px;min-height:70px;color:#b8c8db}
+.employee{padding:12px;border-bottom:1px solid #293653}
+.status{color:#54d6b1}
 </style>
 </head>
 <body>
 <header>
 <h1>MACHA AI</h1>
-<p>منظومة الإدارة والذكاء والتحليل</p>
+<p>Autonomous AI Company Dashboard</p>
 </header>
-<main>
-<div id="home">
-<h2>المدير العام: أسامة الكافي</h2>
-<div class="grid">
-<div class="card">الموظفون<div class="number">15</div></div>
-<div class="card">نظام الذكاء<div class="number">جاهز</div></div>
-<div class="card">إدارة الشركة<div class="number">نشطة</div></div>
-</div>
-<button onclick="enter()">دخول الشركة</button>
-</div>
 
-<div id="app" class="hidden">
-<nav>
-<button onclick="page('dashboard')">الرئيسية</button>
-<button onclick="page('ai')">مركز الذكاء</button>
-<button onclick="page('analysis')">تحليل المشاريع</button>
-<button onclick="page('reports')">التقارير</button>
-<button onclick="page('ideas')">الأفكار</button>
-</nav>
-
-<section id="dashboard" class="page">
-<h2>لوحة القيادة</h2>
-<div class="grid">
-<div class="card">المهام<div class="number" id="tasksN">0</div></div>
-<div class="card">المكتملة<div class="number" id="doneN">0</div></div>
-<div class="card">المشاريع<div class="number" id="projectsN">0</div></div>
+<div class="container">
+<div class="stats">
+<div class="card">
+<h2>AI Employees</h2>
+<div class="number">15</div>
 </div>
 <div class="card">
-<h3>حالة النظام</h3>
-<p class="status">● النظام المحلي يعمل</p>
-<p>مركز الإدارة جاهز لتحليل المعلومات التي تدخلها.</p>
+<h2>Company Manager</h2>
+<div class="number">1</div>
 </div>
-</section>
-
-<section id="ai" class="page hidden">
-<h2>مركز الذكاء والتحليل</h2>
 <div class="card">
-<p>اكتب سؤالاً أو موضوعاً لتحليله:</p>
-<textarea id="question" rows="4" placeholder="مثال: كيف نزيد مبيعات الشركة؟"></textarea>
-<button onclick="analyze()">تحليل الموضوع</button>
-<div id="answer" class="item">في انتظار إدخال موضوع...</div>
+<h2>Capital</h2>
+<div class="number">0 TND</div>
 </div>
-</section>
-
-<section id="analysis" class="page hidden">
-<h2>تحليل المشاريع</h2>
 <div class="card">
-<input id="projectName" placeholder="اسم المشروع">
-<input id="cost" type="number" placeholder="التكلفة بالدينار">
-<input id="sales" type="number" placeholder="المداخيل المتوقعة بالدينار">
-<button onclick="calculate()">تحليل الربح</button>
-<div id="result" class="item"></div>
+<h2>Daily Profit Target</h2>
+<div class="number">500 TND</div>
 </div>
-</section>
+</div>
 
-<section id="reports" class="page hidden">
-<h2>التقارير الإدارية</h2>
 <div class="card">
-<button onclick="report()">إنشاء تقرير الشركة</button>
-<div id="reportResult" class="item"></div>
-<button onclick="downloadReport()">تحميل التقرير</button>
+<h2>Company Manager AI</h2>
+<p class="status">● System interface online</p>
+<p>Welcome to Macha AI. Your company dashboard is ready.</p>
 </div>
-</section>
 
-<section id="ideas" class="page hidden">
-<h2>بنك الأفكار</h2>
 <div class="card">
-<input id="idea" placeholder="أدخل فكرة مشروع">
-<button onclick="addIdea()">حفظ الفكرة</button>
-<div id="ideasList"></div>
+<h2>AI Employees</h2>
+<div id="employees"></div>
 </div>
-</section>
 
-<button onclick="exit()">العودة للصفحة الرئيسية</button>
+<div class="card">
+<h2>Company Command Center</h2>
+<input id="command" placeholder="Write a company command...">
+<button onclick="sendCommand()">Send Command</button>
+<button onclick="showStatus()">System Status</button>
 </div>
-</main>
+
+<div class="card">
+<h2>Activity Log</h2>
+<div id="log">Macha AI dashboard loaded successfully.</div>
+</div>
+</div>
 
 <script>
-const get=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
-let ideas=get("machaIdeas",[]);
-let lastReport="";
-function enter(){
-home.classList.add("hidden");
-app.classList.remove("hidden");
-refresh();
+const jobs=[
+"AI Manager","Marketing","Sales","Research",
+"Finance","Customer Support","Strategy",
+"Content Creator","Social Media","Market Analyst",
+"Business Development","Operations","Data Analyst",
+"Product Manager","Automation"
+];
+
+document.getElementById("employees").innerHTML=
+jobs.map((job,i)=>`
+<div class="employee">
+<strong>${i+1}. ${job}</strong>
+<span class="status"> — Ready</span>
+</div>`).join("");
+
+function sendCommand(){
+const value=document.getElementById("command").value.trim();
+if(!value)return;
+document.getElementById("log").innerHTML=
+"Command received: "+value;
+document.getElementById("command").value="";
 }
-function exit(){
-app.classList.add("hidden");
-home.classList.remove("hidden");
+
+function showStatus(){
+document.getElementById("log").innerHTML=
+"Macha AI interface is online. 15 employee profiles loaded.";
 }
-function page(id){
-document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-}
-function refresh(){
-let tasks=get("machaTasks",[]);
-let projects=get("machaProjects",[]);
-tasksN.textContent=tasks.length;
-doneN.textContent=tasks.filter(t=>t.done).length;
-projectsN.textContent=projects.length;
-ideasList.innerHTML=ideas.map((x,i)=>`<div class="item">${safe(x)} <button onclick="removeIdea(${i})">حذف</button></div>`).join("");
-}
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function analyze(){
-let q=question.value.trim();
-if(!q)return;
-let answer="تحليل أولي للموضوع: "+q+
-"\n\n1. حدد الهدف التجاري.\n2. حدد العملاء المستهدفين.\n3. احسب التكاليف والمداخيل.\n4. اختبر الفكرة على نطاق صغير.\n5. قِس النتائج قبل التوسع.\n\nهذا تحليل محلي آلي وليس اتصالاً بذكاء اصطناعي خارجي.";
-document.getElementById("answer").textContent=answer;
-}
-function calculate(){
-let name=projectName.value.trim();
-let c=Number(cost.value),s=Number(sales.value);
-if(!name||cost.value===""||sales.value===""||c<0||s<0)return;
-let profit=s-c;
-result.textContent="المشروع: "+name+"\nالتكلفة: "+c+" دينار\nالمداخيل: "+s+" دينار\nالربح المتوقع: "+profit+" دينار\nنسبة الربح من التكلفة: "+(c?((profit/c)*100).toFixed(1):"غير محددة")+"%";
-}
-function report(){
-let tasks=get("machaTasks",[]);
-let projects=get("machaProjects",[]);
-let capital=Number(localStorage.getItem("machaCapital")||0);
-lastReport="تقرير شركة MACHA AI\n"+
-"التاريخ: "+new Date().toLocaleString("ar-TN")+"\n"+
-"الموظفون: 15\n"+
-"عدد المهام: "+tasks.length+"\n"+
-"المهام المكتملة: "+tasks.filter(t=>t.done).length+"\n"+
-"المهام قيد الانتظار: "+tasks.filter(t=>!t.done).length+"\n"+
-"المشاريع: "+projects.length+"\n"+
-"رأس المال المسجل: "+capital+" دينار\n";
-reportResult.textContent=lastReport;
-}
-function downloadReport(){
-if(!lastReport){report();return}
-let blob=new Blob(["\uFEFF"+lastReport],{type:"text/plain;charset=utf-8"});
-let url=URL.createObjectURL(blob);
-let a=document.createElement("a");
-a.href=url;a.download="Macha-AI-Report.txt";a.click();
-URL.revokeObjectURL(url);
-}
-function addIdea(){
-let x=idea.value.trim();if(!x)return;
-ideas.push(x);
-localStorage.setItem("machaIdeas",JSON.stringify(ideas));
-idea.value="";refresh();
-}
-function removeIdea(i){
-ideas.splice(i,1);
-localStorage.setItem("machaIdeas",JSON.stringify(ideas));
-refresh();
-}
-refresh();
 </script>
 </body>
 </html>
