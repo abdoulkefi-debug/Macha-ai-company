@@ -1,27 +1,28 @@
-const employees = [
-  "Marketing Manager",
-  "Sales Manager",
-  "Research Analyst",
-  "Business Strategist",
-  "Content Creator",
-  "Social Media Manager",
+const departments = [
+  "Marketing",
+  "Sales",
+  "Research",
+  "Strategy",
+  "Content",
+  "Social Media",
   "Customer Support",
-  "Financial Analyst",
-  "Project Manager",
-  "Automation Engineer",
-  "Data Analyst",
-  "Product Developer",
-  "SEO Specialist",
-  "Market Researcher",
-  "Operations Manager"
+  "Finance",
+  "Projects",
+  "Automation",
+  "Data",
+  "Development",
+  "SEO",
+  "Market Research",
+  "Operations"
 ];
 
 function getEmployees() {
-  return employees.map((name, index) => ({
+  return departments.map((department, index) => ({
     id: index + 1,
-    name,
-    status: "waiting",
-    tasks: []
+    name: `AI Employee ${index + 1}`,
+    department,
+    status: "active",
+    assignedTasks: []
   }));
 }
 
