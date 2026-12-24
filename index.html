@@ -3,104 +3,107 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Macha AI - Company Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macha AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
-header{background:#151d33;padding:22px;text-align:center;border-bottom:1px solid #293653}
-header h1{margin:0;color:#54d6b1}
-header p{color:#aab5ca}
-.container{padding:20px;max-width:1000px;margin:auto}
+body{margin:0;background:#0b1020;color:white;font-family:Arial}
+header{background:#151d33;padding:22px;text-align:center}
+header h1{color:#54d6b1;margin:0}
+.container{max-width:950px;margin:auto;padding:18px}
+.card{background:#18233b;padding:18px;border-radius:12px;margin-bottom:15px}
+h2{color:#54d6b1;font-size:18px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:#18233b;padding:20px;border-radius:12px;border:1px solid #293653;margin-bottom:14px}
-.card h2{color:#54d6b1;font-size:18px}
-.number{font-size:30px;font-weight:bold}
-button{background:#54d6b1;color:#07131b;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;margin:5px;cursor:pointer}
-input{padding:12px;border-radius:8px;border:0;width:100%;margin:10px 0;background:#25334e;color:white}
-#log{background:#0b1428;padding:12px;border-radius:8px;min-height:70px;color:#b8c8db}
-.employee{padding:12px;border-bottom:1px solid #293653}
+.number{font-size:27px;font-weight:bold}
+.employee{padding:12px;border-bottom:1px solid #34415a}
 .status{color:#54d6b1}
+input{width:100%;padding:14px;border:0;border-radius:8px;background:#25334e;color:white}
+button{padding:12px 18px;margin-top:10px;border:0;border-radius:8px;background:#54d6b1;font-weight:bold}
+#log{padding:12px;background:#0b1428;border-radius:8px;min-height:70px}
 </style>
 </head>
 <body>
 <header>
 <h1>MACHA AI</h1>
-<p>Autonomous AI Company Dashboard</p>
+<p>Autonomous Company Dashboard</p>
 </header>
-
 <div class="container">
+
 <div class="stats">
-<div class="card">
-<h2>AI Employees</h2>
-<div class="number">15</div>
-</div>
-<div class="card">
-<h2>Company Manager</h2>
-<div class="number">1</div>
-</div>
-<div class="card">
-<h2>Capital</h2>
-<div class="number">0 TND</div>
-</div>
-<div class="card">
-<h2>Daily Profit Target</h2>
-<div class="number">500 TND</div>
-</div>
+<div class="card"><h2>AI Employees</h2><div class="number" id="count">15</div></div>
+<div class="card"><h2>Manager</h2><div class="number">1</div></div>
+<div class="card"><h2>Capital</h2><div class="number">0 TND</div></div>
+<div class="card"><h2>Daily Target</h2><div class="number">500 TND</div></div>
 </div>
 
 <div class="card">
-<h2>Company Manager AI</h2>
-<p class="status">● System interface online</p>
-<p>Welcome to Macha AI. Your company dashboard is ready.</p>
+<h2>Company Status</h2>
+<p id="status">Connecting...</p>
 </div>
 
 <div class="card">
 <h2>AI Employees</h2>
-<div id="employees"></div>
+<div id="employees">Loading...</div>
 </div>
 
 <div class="card">
-<h2>Company Command Center</h2>
-<input id="command" placeholder="Write a company command...">
+<h2>Command Center</h2>
+<input id="command" placeholder="Write your command...">
 <button onclick="sendCommand()">Send Command</button>
-<button onclick="showStatus()">System Status</button>
+<button onclick="loadStatus()">Refresh Status</button>
 </div>
 
 <div class="card">
 <h2>Activity Log</h2>
-<div id="log">Macha AI dashboard loaded successfully.</div>
+<div id="log">Waiting for activities...</div>
 </div>
+
 </div>
 
 <script>
-const jobs=[
-"AI Manager","Marketing","Sales","Research",
-"Finance","Customer Support","Strategy",
-"Content Creator","Social Media","Market Analyst",
-"Business Development","Operations","Data Analyst",
-"Product Manager","Automation"
-];
+async function loadStatus(){
+try{
+const r=await fetch("/api/status");
+const d=await r.json();
+document.getElementById("status").innerText=
+"Company: "+d.company+" | Status: "+d.status;
+document.getElementById("count").innerText=d.employees;
+}catch(e){
+document.getElementById("status").innerText="Server connection failed";
+}
+}
 
+async function loadEmployees(){
+try{
+const r=await fetch("/api/employees");
+const data=await r.json();
 document.getElementById("employees").innerHTML=
-jobs.map((job,i)=>`
-<div class="employee">
-<strong>${i+1}. ${job}</strong>
-<span class="status"> — Ready</span>
-</div>`).join("");
-
-function sendCommand(){
-const value=document.getElementById("command").value.trim();
-if(!value)return;
-document.getElementById("log").innerHTML=
-"Command received: "+value;
-document.getElementById("command").value="";
+data.map((name,i)=>`<div class="employee">${i+1}. ${name} <span class="status">● Ready</span></div>`).join("");
+}catch(e){}
 }
 
-function showStatus(){
-document.getElementById("log").innerHTML=
-"Macha AI interface is online. 15 employee profiles loaded.";
+async function sendCommand(){
+const input=document.getElementById("command");
+const command=input.value.trim();
+if(!command)return;
+
+try{
+const r=await fetch("/api/command",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({command})
+});
+const d=await r.json();
+document.getElementById("log").innerText=
+d.success ? d.message+": "+command : "Error sending command";
+input.value="";
+}catch(e){
+document.getElementById("log").innerText="Server connection failed";
 }
+}
+
+loadStatus();
+loadEmployees();
 </script>
 </body>
 </html>
