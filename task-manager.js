@@ -1,9 +1,11 @@
 
-const tasks = [];
+const { saveMemory, readMemory } = require("./memory");
+
+let tasks = readMemory().tasks || [];
 
 function createTask(title, assignedTo = "General Manager") {
   const task = {
-    id: tasks.length + 1,
+    id: Date.now(),
     title,
     assignedTo,
     status: "pending",
@@ -11,6 +13,8 @@ function createTask(title, assignedTo = "General Manager") {
   };
 
   tasks.push(task);
+  saveMemory({ tasks });
+
   return task;
 }
 
@@ -24,11 +28,9 @@ function completeTask(id) {
   if (!task) return null;
 
   task.status = "completed";
+  saveMemory({ tasks });
+
   return task;
 }
 
-module.exports = {
-  createTask,
-  getTasks,
-  completeTask
-};
+module.exports = { createTask, getTasks, completeTask };
