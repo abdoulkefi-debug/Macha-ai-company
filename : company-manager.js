@@ -9,8 +9,12 @@ const {
 function getCompanyDashboard() {
   return {
     company: "Macha AI",
-    manager: "General Manager",
+    manager: {
+      name: "General Manager",
+      status: "active"
+    },
     employees: getEmployees(),
+    totalEmployees: getEmployees().length,
     tasks: getTasks(),
     status: "operational"
   };
