@@ -1,10 +1,5 @@
 
-import manager from "./manager.js";
+import manager from "./ai-manager.js";
 
 console.log("Macha AI Started");
-
-console.log("Company:", manager.company);
-
-console.log("Agents:", manager.getAgents());
-
-console.log("Dashboard:", manager.getDashboard());
+console.log("Macha AI is running successfully");
