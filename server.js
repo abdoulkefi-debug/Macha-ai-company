@@ -58,3 +58,17 @@ module.exports = app;
 app.get("/api/activity", (req, res) => {
   res.json(activityLog.getActivities());
 });
+app.post("/api/activity", (req, res) => {
+  const { type, description, status } = req.body;
+
+  const activity = activityLog.addActivity(
+    type,
+    description,
+    status || "completed"
+  );
+
+  res.json({
+    success: true,
+    activity
+  });
+});
