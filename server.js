@@ -23,3 +23,14 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Macha AI running on port ${PORT}`);
 });
+});
+
+app.get("/activity", (req, res) => {
+  res.json({
+    company: "Macha AI",
+    activity: "Active",
+    employees: 15,
+    manager: "AI Manager",
+    tasks: "Monitoring"
+  });
+});
