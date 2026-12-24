@@ -1,24 +1,16 @@
 
-const memory = [];
+const fs = require("fs");
+const path = require("path");
 
-export function saveMemory(type, content) {
-  const entry = {
-    id: Date.now(),
-    type,
-    content,
-    createdAt: new Date().toISOString()
-  };
+const file = path.join(__dirname, "company-memory.json");
 
-  memory.push(entry);
-  return entry;
+function saveMemory(data) {
+  fs.writeFileSync(file, JSON.stringify(data, null, 2));
 }
 
-export function getMemory() {
-  return memory;
+function readMemory() {
+  if (!fs.existsSync(file)) return {};
+  return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
-export function clearMemory() {
-  memory.length = 0;
-}
-
-export default memory;
+module.exports = { saveMemory, readMemory };
