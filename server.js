@@ -55,3 +55,6 @@ if (require.main === module) {
 }
 
 module.exports = app;
+app.get("/api/activity", (req, res) => {
+  res.json(activityLog.getActivities());
+});
