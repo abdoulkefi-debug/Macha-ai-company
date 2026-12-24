@@ -72,3 +72,4 @@ app.post("/api/activity", (req, res) => {
     activity
   });
 });
+const activityLog = require("./activity-log");
