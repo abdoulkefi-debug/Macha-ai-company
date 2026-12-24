@@ -18,15 +18,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-  console.log(`Macha AI running on port ${PORT}`);
-});
-});
-app.listen(3000, () => {
-  console.log("Macha AI server running on port 3000");
-});
 app.get("/activity", (req, res) => {
   res.json({
     company: "Macha AI",
@@ -35,4 +26,10 @@ app.get("/activity", (req, res) => {
     manager: "AI Manager",
     tasks: "Monitoring"
   });
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Macha AI running on port ${PORT}`);
 });
