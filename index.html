@@ -1,109 +1,161 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Macha AI</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:white;font-family:Arial}
-header{background:#151d33;padding:22px;text-align:center}
-header h1{color:#54d6b1;margin:0}
-.container{max-width:950px;margin:auto;padding:18px}
-.card{background:#18233b;padding:18px;border-radius:12px;margin-bottom:15px}
-h2{color:#54d6b1;font-size:18px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.number{font-size:27px;font-weight:bold}
-.employee{padding:12px;border-bottom:1px solid #34415a}
-.status{color:#54d6b1}
-input{width:100%;padding:14px;border:0;border-radius:8px;background:#25334e;color:white}
-button{padding:12px 18px;margin-top:10px;border:0;border-radius:8px;background:#54d6b1;font-weight:bold}
-#log{padding:12px;background:#0b1428;border-radius:8px;min-height:70px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Macha AI - شركة ماشا الذكية</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      direction: rtl;
+      text-align: right;
+      background: #f4f6fb;
+      color: #172033;
+    }
+
+    header {
+      background: #101b35;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      color: #cbd5e1;
+    }
+
+    nav {
+      background: #ffffff;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 8px #ddd;
+    }
+
+    nav a {
+      color: #172033;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    button {
+      background: #2457e6;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #1742bd;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      direction: rtl;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+    }
+  </style>
 </head>
+
 <body>
+
 <header>
-<h1>MACHA AI</h1>
-<p>Autonomous Company Dashboard</p>
+  <h1>ماشا AI</h1>
+  <p>مرحباً بك في شركة ماشا للذكاء الاصطناعي</p>
 </header>
-<div class="container">
 
-<div class="stats">
-<div class="card"><h2>AI Employees</h2><div class="number" id="count">15</div></div>
-<div class="card"><h2>Manager</h2><div class="number">1</div></div>
-<div class="card"><h2>Capital</h2><div class="number">0 TND</div></div>
-<div class="card"><h2>Daily Target</h2><div class="number">500 TND</div></div>
-</div>
+<nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#services">خدماتنا</a>
+  <a href="#ai">المساعد الذكي</a>
+  <a href="#contact">اتصل بنا</a>
+</nav>
 
-<div class="card">
-<h2>Company Status</h2>
-<p id="status">Connecting...</p>
-</div>
+<main>
 
-<div class="card">
-<h2>AI Employees</h2>
-<div id="employees">Loading...</div>
-</div>
+  <section class="card" id="home">
+    <h2>مرحباً بك في ماشا AI</h2>
+    <p>منصتك الذكية للإبداع والتطوير والخدمات الرقمية.</p>
+  </section>
 
-<div class="card">
-<h2>Command Center</h2>
-<input id="command" placeholder="Write your command...">
-<button onclick="sendCommand()">Send Command</button>
-<button onclick="loadStatus()">Refresh Status</button>
-</div>
+  <section class="card" id="services">
+    <h2>خدماتنا</h2>
+    <p>الذكاء الاصطناعي والخدمات الرقمية والحلول الذكية.</p>
+  </section>
 
-<div class="card">
-<h2>Activity Log</h2>
-<div id="log">Waiting for activities...</div>
-</div>
+  <section class="card" id="ai">
+    <h2>المساعد الذكي</h2>
+    <p>اكتب سؤالك وسنساعدك.</p>
+    <textarea id="question" placeholder="اكتب رسالتك هنا..."></textarea>
+    <button onclick="sendMessage()">إرسال</button>
+    <p id="answer"></p>
+  </section>
 
-</div>
+  <section class="card" id="contact">
+    <h2>اتصل بنا</h2>
+    <p>شكراً لزيارتك شركة ماشا AI.</p>
+  </section>
+
+</main>
+
+<footer>
+  جميع الحقوق محفوظة © ماشا AI
+</footer>
 
 <script>
-async function loadStatus(){
-try{
-const r=await fetch("/api/status");
-const d=await r.json();
-document.getElementById("status").innerText=
-"Company: "+d.company+" | Status: "+d.status;
-document.getElementById("count").innerText=d.employees;
-}catch(e){
-document.getElementById("status").innerText="Server connection failed";
-}
-}
+function sendMessage() {
+  const question = document.getElementById("question").value.trim();
 
-async function loadEmployees(){
-try{
-const r=await fetch("/api/employees");
-const data=await r.json();
-document.getElementById("employees").innerHTML=
-data.map((name,i)=>`<div class="employee">${i+1}. ${name} <span class="status">● Ready</span></div>`).join("");
-}catch(e){}
-}
+  if (!question) {
+    document.getElementById("answer").innerText =
+      "الرجاء كتابة رسالة أولاً.";
+    return;
+  }
 
-async function sendCommand(){
-const input=document.getElementById("command");
-const command=input.value.trim();
-if(!command)return;
-
-try{
-const r=await fetch("/api/command",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({command})
-});
-const d=await r.json();
-document.getElementById("log").innerText=
-d.success ? d.message+": "+command : "Error sending command";
-input.value="";
-}catch(e){
-document.getElementById("log").innerText="Server connection failed";
+  document.getElementById("answer").innerText =
+    "تم استلام رسالتك. المساعد الذكي يحتاج إلى إكمال الربط بالخادم.";
 }
-}
-
-loadStatus();
-loadEmployees();
 </script>
+
 </body>
 </html>
